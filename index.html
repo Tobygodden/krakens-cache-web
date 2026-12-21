@@ -51,11 +51,56 @@ nav button{min-height:44px;border:1px solid #548794;border-radius:24px;backgroun
 nav button:first-child{background:linear-gradient(#ffed91,#ffa522);border-color:#fff4bf;color:#240b01}
 @media(max-aspect-ratio:1/1){main{gap:1.7dvh}}
 @media(prefers-reduced-motion:reduce){section,canvas,u{transition:none}}
+#board.rolling{display:flex;position:relative}
+.track09{height:100%;flex:1;min-width:0;will-change:transform}
+.track09 .cell{height:calc(100% / var(--rows));width:100%}
+.rolling:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(#000d,transparent 18%,transparent 83%,#00101ecd)}
+.tension .track09:last-child .cell{box-shadow:inset 0 0 1.7vmin #ffbd42aa}
+#spin.braking svg{display:none}
+#spin.braking:before{content:'';width:50%;aspect-ratio:1;background:#461b06;border-radius:16%}
+.pearl{position:fixed;z-index:6;pointer-events:none;width:1.5vmin;height:1.5vmin;min-width:7px;min-height:7px;border-radius:50%;background:#fffbd0;box-shadow:0 0 6px 3px #ffce39,0 0 22px 7px #ff7200}
+.inkWave{position:absolute;inset:1%;border-radius:50%;pointer-events:none;background:radial-gradient(ellipse,#f5ed8d88, #ff9f0044 28%,transparent 68%);mix-blend-mode:screen}
+footer{gap:1.35vmin;padding:0 2.5vmin}
+#speed{border:1px solid #526179;border-radius:20px;min-width:10vmin;font-size:clamp(12px,1.7vmin,16px)}
+#speed[aria-pressed=true]{color:#ffe98c;border-color:#ffe98c}
+#sound{font-size:clamp(12px,1.7vmin,16px)}
+#spin{flex-shrink:0}
+.cell.hot i{filter:drop-shadow(0 0 5px #ffb300)}
+#caption{letter-spacing:.06em}
+@media(max-height:510px) and (orientation:landscape){main{--size:56dvh}footer{height:40px;min-height:40px}#spin{width:46px}#caption{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.inkWave{display:none}}
+footer{width:min(97vw,116dvh);height:9.6dvh;min-height:58px;justify-content:space-evenly;gap:.4vmin;padding:0 1.4vmin;border-radius:2.6vmin;background:linear-gradient(#102941f7,#030d1efc 85%);box-shadow:inset 0 1px #fcde96,0 6px 14px #0008;align-self:center}
+footer label,footer output,#stake span{display:block;white-space:nowrap}
+footer label,#stake span{color:#9bdadf;font:700 clamp(10px,1.35vmin,15px) Arial;letter-spacing:.1em;margin-bottom:.3em}
+footer output,#bet{font:800 clamp(15px,2.45vmin,29px) Arial;font-variant-numeric:tabular-nums;color:white}
+#win{color:#ffdc69}
+#stake{padding:.5vmin}
+#up,#down{border-radius:50%;border:1px solid #65b7be;background:#164157;color:white;font-size:clamp(18px,2.9vmin,30px);width:clamp(34px,5vmin,54px);aspect-ratio:1;padding:0}
+#up:disabled,#down:disabled{opacity:.4}
+#amount{display:flex;align-items:center;gap:1vmin}
+#menu{min-width:0;color:#241407;text-transform:uppercase;background:linear-gradient(#fff093,#ffa125);border-radius:1.1vmin;padding:1.25vmin 1.6vmin;font:900 clamp(11px,1.65vmin,18px) Arial}
+#spin{width:max(58px,10.4vmin)}
+#spin:disabled svg{animation:none}
+#sound{min-width:0}
+#panel.bets nav{grid-template-columns:repeat(4,1fr);gap:6px}
+#panel.bets nav button{background:#072139;color:white;border:1px solid #397292;font-size:clamp(12px,1.8vmin,17px);padding:4px}
+#panel.bets nav button.current{background:#f4ba39;color:#1b0a01}
+#panel.bets nav button:last-child{grid-column:1/-1}
+#panel{max-height:92dvh}
+#winbox{min-width:10vmin}
+@media(min-aspect-ratio:1001/1000) and (max-aspect-ratio:17/10){footer{left:8vw}}
+@media(max-aspect-ratio:1/1){footer{height:8dvh}main{padding-bottom:3dvh}}
+@media(max-width:730px) and (orientation:portrait){footer{display:grid;height:auto;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px 4px}#amount{grid-column:2/4;justify-content:center}#menu{grid-row:2;grid-column:1}#spin{grid-row:2;grid-column:3;justify-self:center}#sound{grid-row:2;grid-column:2}#speed{grid-row:2;grid-column:4}main{--size:min(83vw,46dvh)}}
+@media(max-height:510px) and (orientation:landscape){footer{min-height:48px}#spin{width:46px}footer output,#bet{font-size:14px}footer label,#stake span{font-size:9px}main{--size:min(55dvh,53vw)}}
 </style>
 <main inert><img alt="Loose Pin Studios" src="./lpwhite.webp" style="position:absolute;top:1.5vmin;left:1.5vmin;width:min(13vw,16vh);filter:drop-shadow(0 2px 3px #001)"><canvas></canvas><h1>KRAKEN’S CACHE</h1>
 <section><div id=board></div><b></b><b></b><b></b><b></b><div id=caption aria-live=polite></div></section>
 <aside><span id=status>DEPTH 1</span><div id=chain></div><span id=score>0 / 12</span><strong>×1</strong></aside>
-<footer><button id=sound>Sound off</button><button id=spin aria-label="Play demo spin"><svg viewBox="0 0 48 48" fill="currentColor"><path d="M39 12A19 19 0 1 0 43 28H35A12 12 0 1 1 33 16L25 21H44V3Z"/></svg></button><button id=menu>Features<br><small>DEMO</small></button></footer><dialog id=panel aria-labelledby=heading><small>LOOSE PIN • DEMO</small><h2 id=heading></h2><p></p><nav></nav></dialog></main><div id="intro"></div><script>
+<footer>
+<div><label for=balance>DEMO BALANCE</label><output id=balance></output></div>
+<div id=amount><button id=down aria-label="Decrease bet">−</button><button id=stake aria-label="Choose bet"><span>BET</span><output id=bet></output></button><button id=up aria-label="Increase bet">+</button></div>
+<div id=winbox><label for=win>WIN</label><output id=win></output></div>
+<button id=menu>Features</button><button id=spin aria-label="Play demo spin"><svg viewBox="0 0 48 48" fill="currentColor"><path d="M39 12A19 19 0 1 0 43 28H35A12 12 0 1 1 33 16L25 21H44V3Z"/></svg></button><button id=speed aria-pressed="false">Normal</button><button id=sound>Sound off</button></footer><dialog id=panel aria-labelledby=heading><small>LOOSE PIN • DEMO</small><h2 id=heading></h2><p></p><nav></nav></dialog></main><div id="intro"></div><script>
 ;(()=>{
  const host=document.querySelector('#intro'),game=document.querySelector('main')
  const root=host.attachShadow({mode:'open'})
@@ -318,7 +363,7 @@ function tone(freq,dur=.15){
  o.connect(g).connect(audio.destination);o.start();o.stop(t+dur)
 }
 sound.onclick=()=>{audio??=new AudioContext();audio.resume();enabled=!enabled;sound.textContent=enabled?'Sound on':'Sound off';tone(660)}
-const scenes={"descent":[{"n":5,"board":"ABCDHCAAAEBAAFGDAAGBEDGHC","anchor":12,"group":[6,7,8,11,12,16,17],"score":12,"after":"ABEHHCCFDEBDGFGDBCGBEDGHC","expanded":"ABEHHACCFDEBBDGFGCDBCGBDEDGHCEHABCDE","ink":[7,8,9,10,13,14,15,16,19,20,21,22,27],"multiplier":1,"threshold":12,"anchorPoints":5},{"n":6,"board":"ABEHHACFFFFBBFFFFCDFFFFDEDGFCEHABCDE","anchor":21,"group":[7,8,9,10,13,14,15,16,19,20,21,22,27],"score":30,"after":"AADHCACBEFDBBCGAFCDBEBHDEDGHCEHABCDE","expanded":"AADHCAACBEFDBBBCGAFCCDBEBHDDEDGHCEEHABCDEFHABCDEF","ink":[],"multiplier":2,"threshold":30,"anchorPoints":5},{"n":7,"board":"AADHCAACBEFDBBBCGAFCCDBEBHDDEDGHCEEHABCDEFHABCDEF","anchor":null,"multiplier":3,"threshold":null}],"base":[{"n":5,"board":"AGEFEDHHDDGHHDBGHFFFBFEBD","group":[6,7,11,12,16],"after":"ADEFEDEIDDGCEDBGGFFFBFEBD","multiplier":1},{"n":5,"board":"CDHGBCEEFCDBABHHEGBCABEDB","group":[],"after":"CDHGBCEEFCDBABHHEGBCABEDB","multiplier":1},{"n":5,"board":"CGEIICHEEDGAEEEDCHHIGBHGI","group":[2,7,8,12,13,14],"after":"CGACHCHFCIGACIDDCHHIGBHGI","multiplier":1}],"vault":[{"n":7,"board":"DAHHDDFIBBBFDEABABFFCGBBBDEEEDAEGGFIFAEIFACEGHHCC","group":[8,9,10,15,17,22,23,24],"after":"DFBHDDFIEDHFDEAFHIFFCGAAHDEEEDAEGGFIFAEIFACEGHHCC","multiplier":3},{"n":7,"board":"GGGEDGGHFHFIDHIEACAFBFEAAAGICGADADDHDIDIDDBBGDBHF","group":[16,18,23,24,25,30,32],"after":"GGHHFGGHFDECDHIEBFGFBFEGCDGICGHDIDDHDIDIDDBBGDBHF","multiplier":3},{"n":7,"board":"GBABEADCGIHABIIDHHHIGDHHHHHFGIHHHFCIGBHGAABFICGDC","group":[10,16,17,18,22,23,24,25,26,30,31,32,38],"after":"GCDHACDCBAHHAIIGCFDBGDDAFEIFGIIIAFCIGBBGAABFICGDC","multiplier":3}]}
+const scenes={"descent":[{"n":5,"board":"ABCDHCAAAEBAAFGDAAGBEDGHC","anchor":12,"group":[6,7,8,11,12,16,17],"score":12,"after":"ABEHHCCFDEBDGFGDBCGBEDGHC","expanded":"ABEHHACCFDEBBDGFGCDBCGBDEDGHCEHABCDE","ink":[7,8,9,10,13,14,15,16,19,20,21,22,27],"multiplier":1,"threshold":12,"anchorPoints":5,"demoAward":100},{"n":6,"board":"ABEHHACFFFFBBFFFFCDFFFFDEDGFCEHABCDE","anchor":21,"group":[7,8,9,10,13,14,15,16,19,20,21,22,27],"score":30,"after":"AADHCACBEFDBBCGAFCDBEBHDEDGHCEHABCDE","expanded":"AADHCAACBEFDBBBCGAFCCDBEBHDDEDGHCEEHABCDEFHABCDEF","ink":[],"multiplier":2,"threshold":30,"anchorPoints":5,"demoAward":400},{"n":7,"board":"AADHCAACBEFDBBBCGAFCCDBEBHDDEDGHCEEHABCDEFHABCDEF","anchor":null,"multiplier":3,"threshold":null}],"base":[{"n":5,"board":"FGGBEDHHBEBHHFDDHGEBCGGCD","group":[6,7,11,12,16],"after":"FCEBEDBFBEBAGFDDGGEBCGGCD","follow":{"n":5,"board":"FCEBEDBFBEBAGFDDGGEBCGGCD","group":[12,16,17,21,22],"after":"FDABEDFBBEBCCFDDBEEBCAFCD","score":10,"demoAward":100},"demoAward":50},{"n":5,"board":"CDHGBCEEFCDBABHHEGBCABEDB","group":[],"after":"CDHGBCEEFCDBABHHEGBCABEDB","multiplier":1,"demoAward":0},{"n":5,"board":"CGEIICHEEDGAEEEDCHHIGBHGI","group":[2,7,8,12,13,14],"after":"CGACHCHFCIGACIDDCHHIGBHGI","multiplier":1,"demoAward":80},{"n":5,"board":"BAFEEEHFDHAGIAHFBEBBABDIE","group":[],"after":"BAFEEEHFDHAGIAHFBEBBABDIE","multiplier":1,"demoAward":0},{"n":5,"board":"IDADHHBAAAGCFBAHEIFBICEDB","group":[2,7,8,9,14],"after":"IDFDCHBFDFGCFBHHEIFBICEDB","multiplier":1,"demoAward":120},{"n":5,"board":"GCIIHHHIIDABIICCHDADADGHC","group":[2,3,7,8,12,13],"after":"GCCBHHHFFDABAFCCHDADADGHC","multiplier":1,"demoAward":60},{"n":5,"board":"GFGHHAAHHDDAFDBCIAAGCADGH","group":[],"after":"GFGHHAAHHDDAFDBCIAAGCADGH","multiplier":1,"demoAward":0},{"n":5,"board":"BDGGCBFHHCECHHBAAHGBEFGGB","group":[7,8,12,13,17],"after":"BDCECBFBFCECAGBAAGGBEFGGB","follow":{"n":5,"board":"BDCECBFBFCECAGBAAGGBEFGGB","group":[13,17,18,22,23],"after":"BDDACBFFBCECCCBAABEBEFAFB","score":10,"demoAward":100},"demoAward":25},{"n":5,"board":"FGHBGEGBBBEDGBGCCCGCAIHFG","group":[3,7,8,9,13],"after":"FGDEGEGHAGEDGAGCCCGCAIHFG","multiplier":1,"demoAward":80},{"n":5,"board":"GBAHBBAGFHHABDGGHFEIIDDDH","group":[],"after":"GBAHBBAGFHHABDGGHFEIIDDDH","multiplier":1,"demoAward":0},{"n":5,"board":"CCIIDCCFEHCCEFDBEHHEBEDBA","group":[0,1,5,6,10,11],"after":"AGIIDFFFEHDFEFDBEHHEBEDBA","multiplier":1,"demoAward":120},{"n":5,"board":"IHFEDHGFDEDBGIFBBBACGBFHE","group":[11,15,16,17,21],"after":"DDIEDIBFDEHHFIFDHGACGGFHE","multiplier":1,"demoAward":60},{"n":5,"board":"CFIEGEFAEACEEBIFGGBFECIGG","group":[],"after":"CFIEGEFAEACEEBIFGGBFECIGG","multiplier":1,"demoAward":0},{"n":5,"board":"DGFHHGIFCAIIIECDIDAFBBAFE","group":[6,10,11,12,16],"after":"CEGHHDEFCAGDFECDGDAFBBAFE","multiplier":1,"demoAward":25},{"n":5,"board":"IICAIICCCDBHCHHEFFFAFHGAI","group":[2,6,7,8,12],"after":"IBCDIIIDADBHHHHEFFFAFHGAI","multiplier":1,"demoAward":80},{"n":5,"board":"DBIIEFEABAFIBGBIGDIGIAFIF","group":[],"after":"DBIIEFEABAFIBGBIGDIGIAFIF","multiplier":1,"demoAward":0},{"n":5,"board":"ICDEDIIIHEBCIBFEGDDGCABBE","group":[0,5,6,7,12],"after":"IFGEDECBHEBCDBFEGDDGCABBE","multiplier":1,"demoAward":120},{"n":5,"board":"DDDIGADIIAFDBEFAGCIFFGGHE","group":[0,1,2,6,11],"after":"EGHIGAEIIAFGBEFAGCIFFGGHE","multiplier":1,"demoAward":60},{"n":5,"board":"DDCFFBACHIBADHADHFCAIGCGH","group":[],"after":"DDCFFBACHIBADHADHFCAIGCGH","multiplier":1,"demoAward":0},{"n":5,"board":"IDIIAFDDDCCICDGCHIIEFACEC","group":[1,6,7,8,13],"after":"IFHIAFAIGCCICIGCHIIEFACEC","multiplier":1,"demoAward":25},{"n":5,"board":"GABDIGGCCFHHHCAEHEBDBHDAB","group":[10,11,12,16,21],"after":"ICADIGABCFGCCCAEAEBDBGDAB","multiplier":1,"demoAward":80},{"n":5,"board":"FFEEBCICIGEIHCGHGGGECAIHE","group":[],"after":"FFEEBCICIGEIHCGHGGGECAIHE","multiplier":1,"demoAward":0},{"n":5,"board":"BEBFHFECHABFCCCFGDBCEEFHB","group":[7,12,13,14,19],"after":"BEFCBFEEFCBFBHHFGDBAEEFHB","multiplier":1,"demoAward":120},{"n":5,"board":"HEHEFFAGFGDAAAHBEBAGFCGFE","group":[6,11,12,13,18],"after":"HDAEFFAHFGDEGEHBEBFGFCGFE","multiplier":1,"demoAward":60}],"vault":[{"n":7,"board":"DAHHDDFIBBBFDEABABFFCGBBBDEEEDAEGGFIFAEIFACEGHHCC","group":[8,9,10,15,17,22,23,24],"after":"DFBHDDFIEDHFDEAFHIFFCGAAHDEEEDAEGGFIFAEIFACEGHHCC","multiplier":3,"demoAward":150},{"n":7,"board":"GGGEDGGHFHFIDHIEACAFBFEAAAGICGADADDHDIDIDDBBGDBHF","group":[16,18,23,24,25,30,32],"after":"GGHHFGGHFDECDHIEBFGFBFEGCDGICGHDIDDHDIDIDDBBGDBHF","multiplier":3,"demoAward":300},{"n":7,"board":"GBABEADCGIHABIIDHHHIGDHHHHHFGIHHHFCIGBHGAABFICGDC","group":[10,16,17,18,22,23,24,25,26,30,31,32,38],"after":"GCDHACDCBAHHAIIGCFDBGDDAFEIFGIIIAFCIGBBGAABFICGDC","multiplier":3,"demoAward":600}]}
 ,main=$('main'),frame=$('section'),panel=$('#panel'),menu=$('#menu')
 const cells=[],pause=ms=>new Promise(done=>setTimeout(done,reduce?ms*.45:ms))
 const animate=(el,keyframes,duration,delay=0)=>reduce?Promise.resolve():el.animate(keyframes,{duration,delay,easing:'cubic-bezier(.24,.7,.32,1)',fill:'backwards'}).finished
@@ -358,33 +403,173 @@ function burst(el){
   animate(dot,[{},{opacity:0,transform:'translate('+Math.cos(a)*r+'px,'+(Math.sin(a)*r+38)+'px) rotate(280deg)'}],690).then(()=>dot.remove())
  }
 }
+const speed=$('#speed')
+let quick=false,busy=false,motors=[],serial=0
+// Presentation-only USD scenarios. Never include in a production build.
+function demoWallet(){
+ const levels=[10,20,40,60,80,100,120,150,200,250,300,400,500,750,1000,1500,2000,2500,5000,10000].map(c=>c*10000)
+ let balance=1000000000,active=null
+ return {
+  levels,
+  get balance(){return balance},
+  open(amount,mode){
+   if(active||!levels.includes(amount)||!['base','descent','vault'].includes(mode))throw Error('Invalid demo round')
+   const cost=mode==='vault'?0:amount
+   if(balance<cost)return null
+   balance-=cost
+   active={amount,cost,win:0}
+   return {cost,balance}
+  },
+  award(centsPerDollar){
+   if(!active||!Number.isSafeInteger(centsPerDollar)||centsPerDollar<0)throw Error('Invalid demo award')
+   active.win+=active.amount*centsPerDollar/100
+   return active.win
+  },
+  close(){
+   if(!active)throw Error('No active demo round')
+   balance+=active.win;active=null;return balance
+  },
+  refill(){if(!active)balance=1000000000}
+ }
+}
+const bank=demoWallet(),usd=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'})
+const money=v=>usd.format(v/1000000)
+let level=5,lastWin=0,carry=0
+function hud(){
+ $('#balance').textContent=money(bank.balance)
+ $('#bet').textContent=money(bank.levels[level])
+ $('#win').textContent=money(carry+lastWin)
+ $('#down').disabled=busy||level===0
+ $('#up').disabled=busy||level===bank.levels.length-1
+ $('#stake').disabled=busy
+}
+function selectBet(i){
+ if(busy)return
+ level=Math.max(0,Math.min(bank.levels.length-1,i));hud();tone(322,.08)
+}
+$('#down').onclick=()=>selectBet(level-1)
+$('#up').onclick=()=>selectBet(level+1)
+$('#stake').onclick=()=>{
+ show('Choose bet','Demo USD • Cost per base spin',bank.levels.map((v,i)=>[money(v),()=>selectBet(i)]).concat([['Back',()=>{}]]))
+ panel.classList.add('bets')
+ panel.querySelectorAll('nav button')[level].classList.add('current')
+}
+hud()
+speed.onclick=()=>{
+ quick=!quick;speed.textContent=quick?'Fast':'Normal'
+ speed.setAttribute('aria-pressed',String(quick))
+}
+function thump(pitch,level=.11){
+ if(!enabled)return
+ const now=audio.currentTime,osc=audio.createOscillator(),gain=audio.createGain()
+ osc.type='triangle';osc.frequency.setValueAtTime(pitch,now);osc.frequency.exponentialRampToValueAtTime(49,now+.12)
+ gain.gain.setValueAtTime(.0001,now);gain.gain.linearRampToValueAtTime(level,now+.006);gain.gain.exponentialRampToValueAtTime(.0001,now+.18)
+ osc.connect(gain).connect(audio.destination);osc.start(now);osc.stop(now+.19)
+}
+function stopReels(){
+ if(!motors.length)return
+ motors.forEach(m=>{if(m.playState==='running')m.playbackRate=4})
+ spin.disabled=true
+}
+function strip(c,f,run){
+ const n=f.n,track=document.createElement('div'),pad=3+c
+ track.className='track09';track.style.setProperty('--rows',n)
+ for(let i=0;i<n+pad;i++){
+  const d=document.createElement('div')
+  d.className='cell'+(i*n+c===f.anchor?' anchored':'')
+  d.append(document.createElement('i'))
+  symbol(d,i<n?f.board.charCodeAt(i*n+c)-65:(i*5+c*7+run*4)%9)
+  track.append(d)
+ }
+ for(let i=0;i<n;i++)track.append(cells[i*n+c].cloneNode(true))
+ return track
+}
 async function land(f){
- monster.spin();tone(110,.32)
- await Promise.all(cells.map((d,j)=>animate(d.firstChild,[{},{opacity:0,transform:'translateY(95%) scale(.6)'}],200,j%previous*23)))
- draw(f.board,f.n,f.anchor)
- await Promise.all(cells.map(async(d,j)=>{
-  const row=Math.floor(j/f.n),col=j%f.n
-  await animate(d.firstChild,[{opacity:0,transform:'translateY(-140%)'},{opacity:1,transform:'translateY(9%)',offset:.76},{transform:'none'}],430,col*58+(f.n-row)*20)
-  if(!row)tone(196+col*27)
+ monster.spin();thump(165);serial++
+ const n=f.n
+ if(previous!==n)draw(f.board,n)
+ if(reduce){draw(f.board,n,f.anchor);await pause(340);return}
+ const columns=Array.from({length:n},(_,c)=>strip(c,f,serial))
+ board.classList.add('rolling')
+ board.replaceChildren(...columns)
+ const scale=quick?.52:1
+ const tasks=columns.map(async(track,c)=>{
+  const anticipation=f.anchor!=null&&c===n-1
+  const distance=n+3+c
+  const pos=row=>'translate3d(0,'+(row*100/n)+'%,0)'
+  const duration=(740+65*c+(anticipation?310:0))*scale
+  const k=track.animate([
+   {transform:pos(-distance),offset:0,easing:'ease-out'},
+   {transform:pos(-distance-.095),offset:.074,easing:'cubic-bezier(.42,0,.75,.4)'},
+   {transform:pos(-distance*.85),offset:.245},
+   {transform:pos(-.64),offset:.75,easing:'cubic-bezier(.15,.45,.55,1)'},
+   {transform:pos(.071),offset:.87,easing:'ease-in-out'},
+   {transform:pos(-.021),offset:.95,easing:'ease-out'},
+   {transform:pos(0),offset:1}
+  ],{duration,delay:c*27*scale,fill:'both'})
+  motors.push(k)
+  if(anticipation)track.parentElement.classList.add('tension')
+  await k.finished
+  thump(205+c*16,.12)
+  if(c===n-1)tone(f.anchor==null?247:392,.18)
+  track.classList.add('settled')
+ })
+ spin.disabled=false;spin.classList.add('braking');spin.setAttribute('aria-label','Quick stop')
+ try{await Promise.all(tasks)}finally{
+  motors=[];spin.disabled=true;spin.classList.remove('braking');spin.setAttribute('aria-label','Play demo spin')
+  board.classList.remove('rolling','tension');draw(f.board,n,f.anchor)
+ }
+}
+async function collect(f){
+ if(reduce||f.n===7)return
+ const dest=$('#chain').getBoundingClientRect()
+ await Promise.all(f.group.map(async(j,k)=>{
+  const src=cells[j].getBoundingClientRect(),light=document.createElement('div')
+  const x=src.left+src.width*.5,y=src.top+src.height*.5
+  const dx=dest.left+dest.width*(k+.5)/f.group.length-x,dy=dest.top-y
+  light.className='pearl';light.style.left=x+'px';light.style.top=y+'px';document.body.append(light)
+  await animate(light,[{opacity:0,transform:'scale(.4)'},{opacity:1,transform:'translate('+dx*.42+'px,'+(dy*.22-28)+'px) scale(1.35)',offset:.47},{opacity:1,transform:'translate('+dx+'px,'+dy+'px) scale(.35)'}],400,k*16)
+  light.remove()
  }))
+}
+async function inkWave(f,next){
+ caption('GOLDEN INK');monster.win();thump(320,.18)
+ const crest=document.createElement('div');crest.className='inkWave';frame.append(crest)
+ const flood=animate(crest,[{transform:'translateX(110%) rotate(-9deg)'},{opacity:1,offset:.45},{opacity:0,transform:'translateX(-110%) rotate(-9deg)'}],920)
+ await Promise.all(f.ink.map(async j=>{
+  const d=cells[j],delay=(next.n-j%next.n)*77+Math.floor(j/next.n)*24
+  await animate(d.firstChild,[{},{filter:'brightness(.05)',transform:'scale(.1) rotate(-45deg)'}],285,delay)
+  symbol(d,next.board.charCodeAt(j)-65)
+  await animate(d.firstChild,[{filter:'brightness(3)',transform:'scale(.15)'},{transform:'scale(1.12)',offset:.66},{transform:'none'}],365)
+ }))
+ await flood;crest.remove();tone(659,.5);await pause(320)
 }
 async function clearGroup(f){
  const {n,group,after,anchor}=f
- if(!group.length){caption('NO CLUSTER');return}
+ if(!group.length){caption('SHIPWRECK  •  SPIN AGAIN');return}
  const points=group.length+(f.anchorPoints||0)
  total+=group.length;monster.win()
- caption(group.length+' LINKED'+(f.anchorPoints?'  + 5 ANCHOR':''))
+ caption((f.score===10?'CASCADE 2  •  ':'')+group.length+' LINKED'+(f.anchorPoints?'  + 5 ANCHOR':''))
  for(const j of group)cells[j].classList.add('hot')
  await Promise.all(group.map((j,k)=>animate(cells[j].firstChild,[{},{filter:'brightness(1.85)',transform:'scale(1.14)',offset:.48},{}],580,k*31)))
  burst(cells[anchor??group[0]]);tone(523,.42)
+ await collect(f)
+ lastWin=bank.award(f.demoAward)
+ hud()
+ caption('WIN  '+money(carry+lastWin)+'  •  ×'+(n-4))
+ animate($('#win'),[{},{transform:'scale(1.22)',color:'white'},{}],380)
  meter(n,f.score??points)
- await pause(430)
+ await pause(155)
  await Promise.all(group.map((j,k)=>animate(cells[j].firstChild,[{},{opacity:0,transform:'scale(0) rotate(55deg)'}],260,k*14)))
  draw(after,n)
  await Promise.all(cells.map((d,j)=>{
   const col=j%n,row=Math.floor(j/n),kept=Array.from({length:n},(_,i)=>i*n+col).filter(i=>!group.includes(i))
   const from=kept[row-n+kept.length],distance=from==null?n-kept.length:row-Math.floor(from/n)
-  if(distance)return animate(d.firstChild,[{transform:'translateY(-'+distance*120+'%)',opacity:from==null?0:1},{opacity:1,transform:'translateY(7%)',offset:.82},{transform:'none'}],430,col*35)
+  if(distance&&!reduce)return d.firstChild.animate([
+   {transform:'translateY(-'+distance*120+'%)',easing:'cubic-bezier(.42,0,.87,.55)'},
+   {transform:'translateY(6%) scaleY(.94)',offset:.77,easing:'ease-out'},
+   {transform:'translateY(-3%)',offset:.9},{transform:'none'}
+  ],{duration:240+Math.sqrt(distance)*115,delay:col*24+(n-row)*12,fill:'backwards'}).finished
  }))
 }
 async function expand(f,next){
@@ -401,15 +586,10 @@ async function expand(f,next){
   const a=old[row*f.n+col],b=d.getBoundingClientRect()
   return animate(d,[{transformOrigin:'top left',transform:'translate('+(a.left-b.left)+'px,'+(a.top-b.top)+'px) scale('+a.width/b.width+')'},{transformOrigin:'top left',transform:'none'}],540)
  }))
- if(f.ink.length){
-  caption('GOLDEN INK');tone(330,.65)
-  await Promise.all(f.ink.map((j,k)=>animate(cells[j],[{},{background:'#220b38',filter:'brightness(.15)',transform:'scale(.76) rotate(-9deg)'}],460,k*35)))
-  draw(next.board,next.n,next.anchor)
-  await Promise.all(f.ink.map((j,k)=>animate(cells[j],[{filter:'brightness(3)',background:'#ffbf25',transform:'scale(.1)'},{transform:'scale(1.08)',offset:.8},{}],520,k*22)))
-  await pause(380)
- }
+ if(f.ink.length)await inkWave(f,next)
 }
 function show(title,copy,actions){
+ panel.classList.remove('bets')
  panel.querySelector('h2').textContent=title
  panel.querySelector('p').textContent=copy
  const area=panel.querySelector('nav');area.replaceChildren()
@@ -420,16 +600,20 @@ function show(title,copy,actions){
  panel.showModal()
 }
 function choose(){
- show('Choose your dive','Demo only • No wagers or payouts. Match 5 or more touching symbols horizontally or vertically. Each adds one point. A marked anchor adds five. Break the chains at 12 and 30.',[['The descent',()=>play('descent')],['Golden Vault',()=>play('vault')],['Base spin',()=>play('base')],['Back',()=>{}]])
+ show('Choose your dive','Scripted demo • Base and descent cost '+money(bank.levels[level])+'. Vault preview is free. Wins are illustrative only. Match 5 or more touching symbols horizontally or vertically. Each adds one point. A marked anchor adds five. Break the chains at 12 and 30.',[['The descent',()=>play('descent')],['Golden Vault • Free preview',()=>play('vault')],['Base spin',()=>play('base')],['Back',()=>{}]])
 }
 function vaultGate(){
- show('Golden Kraken','Maximum depth reached. Play three demo spins on the 7 × 7 grid at ×3.',[['Enter Golden Vault',()=>play('vault')],['Return to surface',reset]])
+ show('Golden Kraken','You won '+money(lastWin)+'. Play three free demo spins at ×3 on the 7 × 7 grid.',[['Enter Golden Vault',()=>play('vault',true)],['Return to surface',reset]])
 }
 function reset(){
  main.classList.remove('gold');draw('AIGHEFBCGHDIAEFCBEDGHAFIB',5);meter(5,0);caption('SPIN TO DIVE')
 }
-async function play(mode){
- if(spin.disabled)return
+async function play(mode,continuation=false){
+ if(busy)return
+ const opened=bank.open(bank.levels[level],mode)
+ if(!opened){show('Insufficient demo balance','Lower the bet or reset your demo credits.',[['Reset to $1,000',()=>{bank.refill();hud()}],['Back',()=>{}]]);return}
+ carry=continuation?lastWin:0;lastWin=0
+ busy=true;speed.disabled=true;hud()
  spin.disabled=menu.disabled=true
  try{
   if(mode==='vault'){
@@ -438,27 +622,34 @@ async function play(mode){
     caption('VAULT SPIN '+(i+1)+' / 3');await land(f);await clearGroup(f);await pause(520)
    }
    caption('VAULT COMPLETE')
-   show('Vault complete',total+' symbols cleared across three demo spins. No cash value.',[['Return to surface',reset],['Replay vault',()=>play('vault')]])
+   show('Vault complete',money(carry+lastWin)+' total demo win • '+total+' symbols cleared in the Vault. No cash value.',[['Return to surface',reset],['Replay vault',()=>play('vault')]])
   }else{
    total=0;main.classList.remove('gold');meter(5,0)
    if(mode==='base'){
-    const f=scenes.base[round++%scenes.base.length];caption('SHIPWRECK');await land(f);await clearGroup(f)
+    const f=scenes.base[round++%scenes.base.length];caption('SHIPWRECK');await land(f);await clearGroup(f);if(f.follow){await pause(180);await clearGroup(f.follow)}
    }else{
     caption('THE DESCENT')
     const book=scenes.descent
     await land(book[0])
     for(let i=0;i<2;i++){await clearGroup(book[i]);await expand(book[i],book[i+1])}
-    caption('GOLDEN KRAKEN');monster.win();burst(cells[24]);await pause(1050);vaultGate()
+    caption('GOLDEN KRAKEN');monster.win();burst(cells[24]);thump(290,.25)
+    await Promise.all(cells.map((d,j)=>animate(d.firstChild,[{},{filter:'brightness(2.4)',transform:'scale(1.1)',offset:.4},{}],515,Math.hypot(j%7-3,Math.floor(j/7)-3)*122)))
+    await pause(390);vaultGate()
    }
   }
- }finally{spin.disabled=menu.disabled=false}
+ }finally{bank.close();busy=speed.disabled=spin.disabled=menu.disabled=false;hud()}
 }
 reset()
 const route=new URLSearchParams(location.search).get('scene')
-let nextMode=['vault','base'].includes(route)?route:'descent'
-spin.onclick=()=>{const mode=nextMode;nextMode='descent';play(mode)}
+let nextMode=['vault','base','descent'].includes(route)?route:null
+let count=0
+spin.onclick=()=>{
+ if(busy){stopReels();return}
+ const mode=nextMode||(++count%6===4?'descent':'base')
+ nextMode=null;play(mode)
+}
 menu.onclick=choose
 panel.oncancel=()=>{if(previous===7)reset()}
 if(route==='vault')caption('SPIN FOR THE VAULT')
-if(route==='base')caption('BASE SPIN')
+if(route==='descent')caption('SPIN FOR THE DESCENT')
 </script></html>
