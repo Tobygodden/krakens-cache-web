@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kraken’s Cache • Golden Vault</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#06061c;color:white;font:bold 16px Arial;overflow:hidden;text-align:center}
+main{height:100dvh;background:url(@vault@) center/100% 100% no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6vmin;isolation:isolate}
+header{width:min(45vw,65vh);aspect-ratio:590/86;background:url(@atlas@) 50% 0/283.39% auto;clip-path:polygon(0 45%,12% 26%,14% 0,98% 0,92% 66%,77% 72%,75% 100%,24% 100%,23% 74%,0 71%)}
+small{font-size:clamp(10px,1.6vmin,16px);letter-spacing:.19em;color:#8ffff3;text-shadow:1px 2px 3px black}
+#grid{width:min(44vw,63vh);aspect-ratio:1;display:grid;background:#02171d;box-shadow:0 0 0 3px #0b0618,0 0 0 7px #ffba36,0 0 0 10px #340b26,0 0 32px #38fff680;position:relative;margin:1.4vmin;transition:width .55s}
+.cell{display:grid;place-items:center;position:relative;border:1px solid #145055}
+i{display:block;width:97%;aspect-ratio:150/130;background:url(@atlas@) no-repeat;background-size:1114.67% 723.85%}
+.anchor{box-shadow:inset 0 0 14px gold;outline:2px solid gold;z-index:1}
+.anchor:after{content:"⚓︎ +5";position:absolute;bottom:0;right:0;background:#ffd549;color:#10092b;font:900 clamp(9px,1.9vmin,20px) Arial;padding:1px 5px;transform:rotate(-6deg)}
+#meter{display:flex;align-items:center;gap:1.5vmin;background:#060924ed;border-radius:30px;padding:5px 18px;font-size:clamp(12px,2.1vmin,21px);color:#ffdb64}
+#links{display:flex}b{width:2.2vmin;height:1.5vmin;border:2px solid #98bcc9;border-radius:20px;margin:0 -.12vmin}
+.lit{background:#ffb32c;border-color:#ffe48b}
+button{background:#ffcd32;color:#10071a;border:2px solid #ffed88;box-shadow:0 4px #812910,0 6px black;cursor:pointer;transform:skew(-7deg);padding:.5em 1em;font:1000 italic clamp(15px,2.5vmin,25px) Arial}
+button:disabled{background:#100d26;color:#ffe890;border-color:#b68746;cursor:default}
+em{position:fixed;pointer-events:none;z-index:-1;bottom:-5vh;border-radius:50%;border:1px solid #6ffeff99;box-shadow:inset 2px 2px #a5fffe88;animation:rise 8s linear infinite}
+@keyframes rise{to{transform:translate(3vw,-112vh)}}
+@media(max-aspect-ratio:1/1){main{background-size:auto 100%;background-position:90% center;justify-content:flex-end;padding-bottom:5vh;gap:2vh}header{width:83vw}#grid{width:min(88vw,56vh)}small{background:#070923e0;padding:6px}}
+@media(prefers-reduced-motion:reduce){em{display:none}#grid{transition:none}}
+</style>
+<main><header aria-label="Kraken’s Cache"></header><small>GOLDEN VAULT · MOTION STUDY 01</small>
+<div id="meter"><span id="depth"></span><span id="links"></span><span id="points"></span></div>
+<div id="grid"></div><button id="play">PLAY THE DESCENT</button></main>
+<script>
+const book=@BOOK@;
+const $=id=>document.getElementById(id),grid=$('grid'),btn=$('play'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+const coords=[[517,165],[1000,165],[517,575],[842,575],[517,300],[680,300],[840,440],[517,711]]
+const wait=t=>new Promise(r=>setTimeout(r,t))
+function motion(el,frames,duration,delay=0){
+ return el.animate(frames,{duration:reduced?1:duration,delay:reduced?0:delay,easing:'cubic-bezier(.21,.75,.32,1)'}).finished
+}
+function draw(board,n,anchor){
+ grid.style.gridTemplateColumns='repeat('+n+',1fr)'
+ grid.style.gridTemplateRows='repeat('+n+',1fr)'
+ grid.replaceChildren()
+ Array.from(board).forEach((s,j)=>{
+ let d=document.createElement('div'),i=document.createElement('i'),[x,y]=coords[s.charCodeAt(0)-65]
+ d.className='cell'+(j===anchor?' anchor':'')
+ i.style.backgroundPosition=(x-75)/1522*100+'% '+(y-65)/811*100+'%'
+ d.append(i);grid.append(d)
+ })
+}
+function meter(n,p){
+ $('depth').textContent=n+'×'+n+'  /  ×'+(n-4)
+ $('points').textContent=n===7?'MAX DEPTH':p+' / '+(n===5?12:30)
+ $('links').innerHTML=Array.from({length:10},(_,j)=>'<b class="'+(j<(n===5?p/12:n===6?(p-12)/18:1)*10?'lit':'')+'"></b>').join('')
+}
+function reset(){meter(5,0);draw(book[0].board,5,12)}
+async function descent(){
+ btn.disabled=true;reset()
+ for(let [k,f] of book.slice(0,2).entries()){
+ const {n,group,score,after}=f
+ btn.textContent=group.length+' SYMBOLS + 5 ANCHOR'
+ await wait(500)
+ await Promise.all(group.map((j,a)=>motion(grid.children[j],[{filter:'brightness(1)'},{filter:'brightness(1.9)',boxShadow:'inset 0 0 22px gold',offset:.45},{transform:'scale(.1) rotate(24deg)',opacity:0}],670,a*18)))
+ meter(n,score);draw(after,n)
+ await Promise.all([...grid.children].map((el,j)=>{
+ let c=j%n,r=Math.floor(j/n),kept=Array.from({length:n},(_,i)=>i*n+c).filter(x=>!group.includes(x))
+ let from=kept[r-n+kept.length],dist=from===undefined?r+1:r-Math.floor(from/n)
+ return motion(el,[{transform:'translateY(-'+dist*100+'%)',opacity:from===undefined?0:1},{transform:'translateY(5%)',offset:.82},{transform:'none'}],450,c*35)
+ }))
+ btn.textContent='CHAIN BREAK!'
+ await Promise.all([...$('links').children].map((l,j)=>motion(l,[{}, {transform:'translateY('+((j%3-1)*45-30)+'px) rotate(180deg)',opacity:0}],450,j*23)))
+ meter(n+1,score);draw(f.expanded||book[2].board,n+1)
+ await Promise.all([...grid.children].map((el,j)=>motion(el,[{opacity:0,transform:'translateY(-30%) scale(.7)'},{opacity:1,transform:'none'}],420,j*7)))
+ if(!k){
+ btn.textContent='GOLDEN INK'
+ await wait(450)
+ const cells=book[1].group.map(j=>grid.children[j])
+ await Promise.all(cells.map((el,j)=>motion(el,[{}, {filter:'brightness(0)',transform:'rotate(-8deg) scale(.9)'}],430,j*14)))
+ draw(book[1].board,6,21)
+ await Promise.all(book[1].group.map(j=>motion(grid.children[j],[{filter:'brightness(3)',transform:'scale(.3)'},{transform:'scale(1.08)',offset:.75},{transform:'none'}],520)))
+ await wait(420)
+ }
+ }
+ btn.textContent='REPLAY THE DESCENT';btn.disabled=false
+}
+for(let j=0;j<32;j++){let e=document.createElement('em');e.style.cssText='left:'+((j*37)%99)+'%;width:'+(5+j%14)+'px;aspect-ratio:1;animation-delay:-'+(j*.73)+'s;animation-duration:'+(7+j%7)+'s';document.querySelector('main').append(e)}
+reset();btn.onclick=descent
+</script></html>
