@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Kraken’s Cache | Loose Pin Studios</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Kraken’s Cache | Loose Pin Studios</title><link rel="icon" href="./lpmark.webp">
 <style>
 *{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}
 body{margin:0;overflow:hidden;background:#02121e;color:white;font:700 16px Arial}
@@ -27,10 +27,57 @@ small{font-size:max(10px,1.45vmin);letter-spacing:.15em;color:#bbe2ee;min-width:
 @media(max-aspect-ratio:1/1){main{--size:min(85vw,60dvh);background:linear-gradient(transparent 36%,#021225 51%,#021225 54%,transparent 71%),url(sea.png) right top/145% 51% no-repeat,url(ocean.png) right bottom/145% 100% no-repeat;justify-content:end;padding-bottom:4dvh;gap:1.8dvh;--size:min(85vw,52dvh)}h1{font-size:8.5vw}footer{height:10vmin}}
 @media(prefers-reduced-motion:reduce){#spin:disabled svg{animation:none}}
 </style>
-<main><canvas></canvas><h1>KRAKEN’S CACHE</h1>
+<main inert><img alt="Loose Pin Studios" src="./lpwhite.webp" style="position:absolute;top:1.5vmin;left:1.5vmin;width:min(13vw,16vh);filter:drop-shadow(0 2px 3px #001)"><canvas></canvas><h1>KRAKEN’S CACHE</h1>
 <section><div id=board></div><b></b><b></b><b></b><b></b></section>
 <aside><span id=status>DEPTH 1</span><div id=chain></div><span id=score>0 / 12</span><strong>×1</strong></aside>
-<footer><button id=sound>Sound off</button><button id=spin aria-label="Play demo spin"><svg viewBox="0 0 48 48" fill="currentColor"><path d="M39 12A19 19 0 1 0 43 28H35A12 12 0 1 1 33 16L25 21H44V3Z"/></svg></button><small>DEMO</small></footer></main>
+<footer><button id=sound>Sound off</button><button id=spin aria-label="Play demo spin"><svg viewBox="0 0 48 48" fill="currentColor"><path d="M39 12A19 19 0 1 0 43 28H35A12 12 0 1 1 33 16L25 21H44V3Z"/></svg></button><small>DEMO</small></footer></main><div id="intro"></div><script>
+;(()=>{
+ const host=document.querySelector('#intro'),game=document.querySelector('main')
+ const root=host.attachShadow({mode:'open'})
+ root.innerHTML="<style>\n  .splash {\n    position: fixed;\n    inset: 0;\n    z-index: 99999;\n    display: grid;\n    place-items: center;\n    background: radial-gradient(ellipse at 33% 50%, #1c2214, transparent 45%), #090a0d;\n    color: white;\n    overflow: hidden;\n    transition: opacity 0.4s;\n  }\n  .splash:before {\n    content: '';\n    position: absolute;\n    inset: 0;\n    background: radial-gradient(#d3ff8022 1px, transparent 1.4px) 0 0/9px 9px;\n    mask-image: radial-gradient(ellipse, #000, transparent 69%);\n  }\n  .rig {\n    position: relative;\n    width: min(84vw, 145vh, 840px);\n    aspect-ratio: 3.16;\n    container-type: inline-size;\n    animation: stamp 0.45s cubic-bezier(0.2, 1.6, 0.4, 1);\n    transition:\n      transform 0.42s,\n      filter 0.35s;\n  }\n  .leaving {\n    opacity: 0;\n  }\n  .leaving .rig {\n    transform: scale(1.14);\n    filter: blur(5px);\n  }\n  .grenade,\n  .pull {\n    position: absolute;\n    inset: 0 auto 0 0;\n    width: 31.65%;\n  }\n  .rig img {\n    display: block;\n    width: 100%;\n  }\n  .grenade {\n    clip-path: polygon(\n      0 0,\n      85% 0,\n      85% 16%,\n      74% 14%,\n      61% 26%,\n      61% 42%,\n      70% 53%,\n      100% 65%,\n      100% 100%,\n      0 100%\n    );\n  }\n  .pull {\n    clip-path: polygon(85% 0, 85% 16%, 74% 14%, 61% 26%, 61% 42%, 70% 53%, 100% 65%, 100% 0);\n    transform: translateX(var(--travel));\n    filter: drop-shadow(0 0 6px #c6ff0044);\n  }\n  .kick {\n    animation: kick 0.6s ease-out;\n  }\n  .track {\n    position: absolute;\n    left: 30%;\n    width: 54%;\n    height: 4%;\n    top: 34.6%;\n    background: #353835;\n    transform: skewX(-20deg);\n  }\n  .track i {\n    display: block;\n    height: 100%;\n    background: #c6ff00;\n    transform-origin: left;\n    transform: scaleX(var(--fill));\n    box-shadow: 0 0 15px #c6ff0066;\n  }\n  .type {\n    position: absolute;\n    left: 30%;\n    width: 65%;\n    top: 44%;\n    overflow: hidden;\n  }\n  .type img {\n    width: 127%;\n    margin-left: -27%;\n  }\n  .lpStatus span,\n  .lpStatus b {\n    position: static;\n    transform: none;\n    width: auto;\n    color: inherit;\n    font: inherit;\n  }\n  .lpStatus {\n    position: absolute;\n    display: flex;\n    justify-content: space-between;\n    left: 30%;\n    right: 2%;\n    top: 91%;\n    font: 700 2cqw monospace;\n    letter-spacing: 0.32em;\n    color: #ccd0cb;\n  }\n  .lpStatus b {\n    color: #c6ff00;\n    letter-spacing: 0.04em;\n  }\n  @keyframes stamp {\n    from {\n      opacity: 0;\n      transform: scale(0.82) rotate(-4deg);\n    }\n  }\n  @keyframes kick {\n    30% {\n      transform: rotate(-11deg) translateX(-6%);\n    }\n    65% {\n      transform: rotate(4deg);\n    }\n  }\n  @media (prefers-reduced-motion: reduce) {\n    .rig,\n    .splash,\n    .kick {\n      animation: none;\n      transition: none;\n    }\n  }\n\n</style>\n  <section\n    class=\"splash\"\n    \n    role=\"progressbar\"\n    aria-label=\"Loose Pin loading\"\n    aria-valuenow=\"0\"\n  >\n    <div class=\"rig\" style=\"--travel:0%;--fill:0\">\n      <div class=\"grenade\" ><img src=\"./lpmark.webp\" alt=\"\" /></div>\n      <div class=\"track\"><i></i></div>\n      <div class=\"pull\"><img src=\"./lpmark.webp\" alt=\"\" /></div>\n      <div class=\"type\"><img src=\"./lplogo.webp\" alt=\"Loose Pin\" /></div>\n      <div class=\"lpStatus\">\n        <span>\n          LOOSE PIN\n        </span><b>00%</b>\n      </div>\n    </div>\n  </section>\n"
+ const get=s=>root.querySelector(s),splash=get('.splash'),rig=get('.rig')
+ const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches
+ const assets=['lpmark.webp','lplogo.webp','lpwhite.webp','sea.png','icons.png','ocean.png']
+ let loaded=0,finished=false
+ async function decode(path){
+  const img=new Image()
+  img.src='./'+path
+  await img.decode()
+ }
+ function fail(){
+  if(finished)return
+  finished=true
+  get('.lpStatus').textContent='LOAD FAILED'
+  const retry=document.createElement('button')
+  retry.textContent='Retry'
+  retry.style.cssText='position:absolute;bottom:8%;padding:12px 24px'
+  retry.onclick=()=>location.reload()
+  splash.append(retry)
+ }
+ const timer=setTimeout(fail,30000)
+ Promise.all(assets.map(async file=>{await decode(file);loaded++})).catch(fail)
+ const at=performance.now()
+ function draw(t){
+  if(finished)return
+  const p=Math.max(0,Math.min(loaded/assets.length,(t-at)/(reduced?100:1900)))
+  const value=Math.floor(p*100)
+  splash.setAttribute('aria-valuenow',value)
+  rig.style.setProperty('--travel',p*212+'%')
+  rig.style.setProperty('--fill',p)
+  get('.grenade').classList.toggle('kick',p>.02)
+  get('b').textContent=String(value).padStart(2,'0')+'%'
+  if(p<1)return requestAnimationFrame(draw)
+  clearTimeout(timer);finished=true
+  get('span').textContent='EXPECT TROUBLE'
+  setTimeout(()=>{
+   splash.classList.add('leaving')
+   setTimeout(()=>{host.remove();game.removeAttribute('inert')},reduced?0:430)
+  },reduced?0:300)
+ }
+ requestAnimationFrame(draw)
+})()
+
+</script>
 <script>
 const monster=(()=>{
  const pi=Math.PI,sin=Math.sin,cos=Math.cos
